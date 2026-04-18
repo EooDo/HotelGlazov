@@ -1,0 +1,203 @@
+<?xml version="1.0" standalone="yes"?>
+<HotelGlazovData>
+  <xs:schema id="HotelGlazovData" xmlns="" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xs:element name="HotelGlazovData" msdata:IsDataSet="true" msdata:Locale="en-US">
+      <xs:complexType>
+        <xs:choice minOccurs="0" maxOccurs="unbounded">
+          <xs:element name="Users">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element name="Id" msdata:AutoIncrement="true" msdata:AutoIncrementSeed="1" type="xs:int" />
+                <xs:element name="Login" type="xs:string" minOccurs="0" />
+                <xs:element name="Password" type="xs:string" minOccurs="0" />
+                <xs:element name="Role" type="xs:string" minOccurs="0" />
+                <xs:element name="IsBlocked" type="xs:boolean" minOccurs="0" />
+                <xs:element name="FailedAttempts" type="xs:int" minOccurs="0" />
+                <xs:element name="LastLogin" type="xs:string" minOccurs="0" />
+                <xs:element name="FirstLogin" type="xs:boolean" minOccurs="0" />
+                <xs:element name="FullName" type="xs:string" minOccurs="0" />
+              </xs:sequence>
+            </xs:complexType>
+          </xs:element>
+          <xs:element name="Rooms">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element name="Id" type="xs:int" />
+                <xs:element name="FloorName" type="xs:string" minOccurs="0" />
+                <xs:element name="RoomNumber" type="xs:string" minOccurs="0" />
+                <xs:element name="Category" type="xs:string" minOccurs="0" />
+              </xs:sequence>
+            </xs:complexType>
+          </xs:element>
+          <xs:element name="RoomStates">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element name="RoomId" type="xs:int" />
+                <xs:element name="StatusName" type="xs:string" minOccurs="0" />
+                <xs:element name="CheckoutDate" type="xs:string" minOccurs="0" />
+              </xs:sequence>
+            </xs:complexType>
+          </xs:element>
+          <xs:element name="Stays">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element name="Id" msdata:AutoIncrement="true" msdata:AutoIncrementSeed="1" type="xs:int" />
+                <xs:element name="RoomId" type="xs:int" minOccurs="0" />
+                <xs:element name="GuestName" type="xs:string" minOccurs="0" />
+                <xs:element name="CheckInDate" type="xs:string" minOccurs="0" />
+                <xs:element name="CheckOutDate" type="xs:string" minOccurs="0" />
+              </xs:sequence>
+            </xs:complexType>
+          </xs:element>
+        </xs:choice>
+      </xs:complexType>
+      <xs:unique name="Constraint1" msdata:PrimaryKey="true">
+        <xs:selector xpath=".//Users" />
+        <xs:field xpath="Id" />
+      </xs:unique>
+      <xs:unique name="Rooms_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+        <xs:selector xpath=".//Rooms" />
+        <xs:field xpath="Id" />
+      </xs:unique>
+      <xs:unique name="RoomStates_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+        <xs:selector xpath=".//RoomStates" />
+        <xs:field xpath="RoomId" />
+      </xs:unique>
+      <xs:unique name="Stays_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+        <xs:selector xpath=".//Stays" />
+        <xs:field xpath="Id" />
+      </xs:unique>
+    </xs:element>
+  </xs:schema>
+  <Users>
+    <Id>1</Id>
+    <Login>admin</Login>
+    <Password>admin123</Password>
+    <Role>Администратор</Role>
+    <IsBlocked>false</IsBlocked>
+    <FailedAttempts>0</FailedAttempts>
+    <LastLogin>2026-04-18 09:21:51</LastLogin>
+    <FirstLogin>false</FirstLogin>
+    <FullName>Системный администратор</FullName>
+  </Users>
+  <Users>
+    <Id>2</Id>
+    <Login>manager</Login>
+    <Password>manager123</Password>
+    <Role>Пользователь</Role>
+    <IsBlocked>false</IsBlocked>
+    <FailedAttempts>0</FailedAttempts>
+    <LastLogin>2026-03-31 12:05:00</LastLogin>
+    <FirstLogin>false</FirstLogin>
+    <FullName>Менеджер гостиницы</FullName>
+  </Users>
+  <Users>
+    <Id>3</Id>
+    <Login>blocked</Login>
+    <Password>blocked123</Password>
+    <Role>Пользователь</Role>
+    <IsBlocked>false</IsBlocked>
+    <FailedAttempts>0</FailedAttempts>
+    <LastLogin>2025-01-01 08:00:00</LastLogin>
+    <FirstLogin>false</FirstLogin>
+    <FullName>Заблокированный пользователь</FullName>
+  </Users>
+  <Users>
+    <Id>4</Id>
+    <Login>newuser</Login>
+    <Password>new123</Password>
+    <Role>Пользователь</Role>
+    <IsBlocked>false</IsBlocked>
+    <FailedAttempts>0</FailedAttempts>
+    <LastLogin />
+    <FirstLogin>true</FirstLogin>
+    <FullName>Новый сотрудник</FullName>
+  </Users>
+  <Rooms>
+    <Id>1</Id>
+    <FloorName>1 этаж</FloorName>
+    <RoomNumber>101</RoomNumber>
+    <Category>Стандарт</Category>
+  </Rooms>
+  <Rooms>
+    <Id>2</Id>
+    <FloorName>1 этаж</FloorName>
+    <RoomNumber>102</RoomNumber>
+    <Category>Стандарт</Category>
+  </Rooms>
+  <Rooms>
+    <Id>3</Id>
+    <FloorName>1 этаж</FloorName>
+    <RoomNumber>103</RoomNumber>
+    <Category>Комфорт</Category>
+  </Rooms>
+  <Rooms>
+    <Id>4</Id>
+    <FloorName>2 этаж</FloorName>
+    <RoomNumber>201</RoomNumber>
+    <Category>Люкс</Category>
+  </Rooms>
+  <Rooms>
+    <Id>5</Id>
+    <FloorName>2 этаж</FloorName>
+    <RoomNumber>202</RoomNumber>
+    <Category>Стандарт</Category>
+  </Rooms>
+  <Rooms>
+    <Id>6</Id>
+    <FloorName>2 этаж</FloorName>
+    <RoomNumber>203</RoomNumber>
+    <Category>Комфорт</Category>
+  </Rooms>
+  <RoomStates>
+    <RoomId>1</RoomId>
+    <StatusName>Занят</StatusName>
+    <CheckoutDate>2025-03-03</CheckoutDate>
+  </RoomStates>
+  <RoomStates>
+    <RoomId>2</RoomId>
+    <StatusName>Чистый</StatusName>
+    <CheckoutDate />
+  </RoomStates>
+  <RoomStates>
+    <RoomId>3</RoomId>
+    <StatusName>Назначен к уборке</StatusName>
+    <CheckoutDate>2025-03-01</CheckoutDate>
+  </RoomStates>
+  <RoomStates>
+    <RoomId>4</RoomId>
+    <StatusName>Занят</StatusName>
+    <CheckoutDate>2025-03-02</CheckoutDate>
+  </RoomStates>
+  <RoomStates>
+    <RoomId>5</RoomId>
+    <StatusName>Грязный</StatusName>
+    <CheckoutDate>2025-03-01</CheckoutDate>
+  </RoomStates>
+  <RoomStates>
+    <RoomId>6</RoomId>
+    <StatusName>Чистый</StatusName>
+    <CheckoutDate />
+  </RoomStates>
+  <Stays>
+    <Id>1</Id>
+    <RoomId>1</RoomId>
+    <GuestName>Иванов И.И.</GuestName>
+    <CheckInDate>2025-02-27</CheckInDate>
+    <CheckOutDate>2025-03-03</CheckOutDate>
+  </Stays>
+  <Stays>
+    <Id>2</Id>
+    <RoomId>4</RoomId>
+    <GuestName>Петров П.П.</GuestName>
+    <CheckInDate>2025-02-28</CheckInDate>
+    <CheckOutDate>2025-03-02</CheckOutDate>
+  </Stays>
+  <Stays>
+    <Id>3</Id>
+    <RoomId>3</RoomId>
+    <GuestName>Сидорова А.В.</GuestName>
+    <CheckInDate>2025-03-01</CheckInDate>
+    <CheckOutDate>2025-03-05</CheckOutDate>
+  </Stays>
+</HotelGlazovData>
