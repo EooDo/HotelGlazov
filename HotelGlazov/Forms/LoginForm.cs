@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Windows.Forms;
 using HotelGlazov.Models;
 using HotelGlazov.Services;
@@ -17,7 +17,8 @@ namespace HotelGlazov.Forms
         private void btnLogin_Click(object sender, EventArgs e)
         {
             var login = txtLogin.Text.Trim();
-            var password = txtPassword.Text.Trim();
+            string password = txtPassword.Text.Trim();
+            txtPassword.Clear();
 
             if (string.IsNullOrWhiteSpace(login) || string.IsNullOrWhiteSpace(password))
             {
@@ -77,7 +78,6 @@ namespace HotelGlazov.Forms
             }
 
             Show();
-            txtPassword.Clear();
         }
     }
 }

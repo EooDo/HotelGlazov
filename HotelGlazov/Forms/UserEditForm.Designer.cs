@@ -1,4 +1,4 @@
-namespace HotelGlazov.Forms
+﻿namespace HotelGlazov.Forms
 {
     partial class UserEditForm
     {
@@ -42,9 +42,7 @@ namespace HotelGlazov.Forms
             this.lblLogin = new System.Windows.Forms.Label();
             this.layoutMain.SuspendLayout();
             this.SuspendLayout();
-            // 
-            // layoutMain
-            // 
+
             this.layoutMain.ColumnCount = 2;
             this.layoutMain.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 140F));
             this.layoutMain.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
@@ -73,9 +71,7 @@ namespace HotelGlazov.Forms
             this.layoutMain.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 50F));
             this.layoutMain.Size = new System.Drawing.Size(484, 307);
             this.layoutMain.TabIndex = 0;
-            // 
-            // btnSave
-            // 
+
             this.layoutMain.SetColumnSpan(this.btnSave, 2);
             this.btnSave.Dock = System.Windows.Forms.DockStyle.Fill;
             this.btnSave.Location = new System.Drawing.Point(19, 249);
@@ -85,9 +81,7 @@ namespace HotelGlazov.Forms
             this.btnSave.Text = "Сохранить";
             this.btnSave.UseVisualStyleBackColor = true;
             this.btnSave.Click += new System.EventHandler(this.btnSave_Click);
-            // 
-            // chkFirstLogin
-            // 
+
             this.chkFirstLogin.Anchor = System.Windows.Forms.AnchorStyles.Left;
             this.chkFirstLogin.AutoSize = true;
             this.chkFirstLogin.Location = new System.Drawing.Point(159, 218);
@@ -96,9 +90,7 @@ namespace HotelGlazov.Forms
             this.chkFirstLogin.TabIndex = 9;
             this.chkFirstLogin.Text = "Смена пароля при входе";
             this.chkFirstLogin.UseVisualStyleBackColor = true;
-            // 
-            // chkBlocked
-            // 
+
             this.chkBlocked.Anchor = System.Windows.Forms.AnchorStyles.Left;
             this.chkBlocked.AutoSize = true;
             this.chkBlocked.Location = new System.Drawing.Point(159, 183);
@@ -107,9 +99,7 @@ namespace HotelGlazov.Forms
             this.chkBlocked.TabIndex = 8;
             this.chkBlocked.Text = "Пользователь заблокирован";
             this.chkBlocked.UseVisualStyleBackColor = true;
-            // 
-            // cbRole
-            // 
+
             this.cbRole.Dock = System.Windows.Forms.DockStyle.Fill;
             this.cbRole.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cbRole.FormattingEnabled = true;
@@ -117,33 +107,26 @@ namespace HotelGlazov.Forms
             this.cbRole.Name = "cbRole";
             this.cbRole.Size = new System.Drawing.Size(306, 24);
             this.cbRole.TabIndex = 7;
-            // 
-            // txtFullName
-            // 
+
             this.txtFullName.Dock = System.Windows.Forms.DockStyle.Fill;
             this.txtFullName.Location = new System.Drawing.Point(159, 99);
             this.txtFullName.Name = "txtFullName";
             this.txtFullName.Size = new System.Drawing.Size(306, 22);
             this.txtFullName.TabIndex = 5;
-            // 
-            // txtPassword
-            // 
+
             this.txtPassword.Dock = System.Windows.Forms.DockStyle.Fill;
             this.txtPassword.Location = new System.Drawing.Point(159, 59);
             this.txtPassword.Name = "txtPassword";
             this.txtPassword.Size = new System.Drawing.Size(306, 22);
             this.txtPassword.TabIndex = 3;
-            // 
-            // txtLogin
-            // 
+            this.txtPassword.UseSystemPasswordChar = true;
+
             this.txtLogin.Dock = System.Windows.Forms.DockStyle.Fill;
             this.txtLogin.Location = new System.Drawing.Point(159, 19);
             this.txtLogin.Name = "txtLogin";
             this.txtLogin.Size = new System.Drawing.Size(306, 22);
             this.txtLogin.TabIndex = 1;
-            // 
-            // lblFullName
-            // 
+
             this.lblFullName.Anchor = System.Windows.Forms.AnchorStyles.Left;
             this.lblFullName.AutoSize = true;
             this.lblFullName.Location = new System.Drawing.Point(19, 108);
@@ -151,9 +134,7 @@ namespace HotelGlazov.Forms
             this.lblFullName.Size = new System.Drawing.Size(38, 16);
             this.lblFullName.TabIndex = 4;
             this.lblFullName.Text = "ФИО";
-            // 
-            // lblRole
-            // 
+
             this.lblRole.Anchor = System.Windows.Forms.AnchorStyles.Left;
             this.lblRole.AutoSize = true;
             this.lblRole.Location = new System.Drawing.Point(19, 148);
@@ -161,9 +142,7 @@ namespace HotelGlazov.Forms
             this.lblRole.Size = new System.Drawing.Size(39, 16);
             this.lblRole.TabIndex = 6;
             this.lblRole.Text = "Роль";
-            // 
-            // lblPassword
-            // 
+
             this.lblPassword.Anchor = System.Windows.Forms.AnchorStyles.Left;
             this.lblPassword.AutoSize = true;
             this.lblPassword.Location = new System.Drawing.Point(19, 68);
@@ -171,9 +150,7 @@ namespace HotelGlazov.Forms
             this.lblPassword.Size = new System.Drawing.Size(56, 16);
             this.lblPassword.TabIndex = 2;
             this.lblPassword.Text = "Пароль";
-            // 
-            // lblLogin
-            // 
+
             this.lblLogin.Anchor = System.Windows.Forms.AnchorStyles.Left;
             this.lblLogin.AutoSize = true;
             this.lblLogin.Location = new System.Drawing.Point(19, 28);
@@ -181,9 +158,7 @@ namespace HotelGlazov.Forms
             this.lblLogin.Size = new System.Drawing.Size(46, 16);
             this.lblLogin.TabIndex = 0;
             this.lblLogin.Text = "Логин";
-            // 
-            // UserEditForm
-            // 
+
             this.AcceptButton = this.btnSave;
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;

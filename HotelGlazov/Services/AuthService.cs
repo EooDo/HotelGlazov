@@ -1,7 +1,5 @@
-using System.Linq;
-using System;
+﻿using System;
 using System.Data;
-using System.Linq;
 using HotelGlazov.Models;
 
 namespace HotelGlazov.Services
@@ -12,18 +10,25 @@ namespace HotelGlazov.Services
         {
             errorMessage = string.Empty;
 
-            var dataSet = DbManager.LoadDataSet();
-            var users = dataSet.Tables["Users"];
-            var row = users.Rows.Cast<DataRow>().FirstOrDefault(r =>
-                string.Equals(Convert.ToString(r["Login"]), login, StringComparison.OrdinalIgnoreCase));
+            DataSet dataSet = DbManager.LoadDataSet();
+            DataTable users = dataSet.Tables["Users"];
+            DataRow row = null;
+            foreach (DataRow item in users.Rows)
+            {
+                if (string.Equals(item["Login"].ToString(), login, StringComparison.OrdinalIgnoreCase))
+                {
+                    row = item;
+                    break;
+                }
+            }
 
             if (row == null)
             {
-                errorMessage = "Вы ввели неверный логин или пароль. Пожалуйста проверьте ещё раз введенные данные";
+                errorMessage = "Неверный логин или пароль.";
                 return null;
             }
 
-            var user = MapUser(row);
+            UserInfo user = MapUser(row);
 
             if (user.IsBlocked)
             {
@@ -44,7 +49,7 @@ namespace HotelGlazov.Services
 
             if (!string.Equals(user.Password, password, StringComparison.Ordinal))
             {
-                var attempts = Convert.ToInt32(row["FailedAttempts"]) + 1;
+                int attempts = Convert.ToInt32(row["FailedAttempts"]) + 1;
                 row["FailedAttempts"] = attempts;
                 if (attempts >= 3)
                 {
@@ -53,7 +58,7 @@ namespace HotelGlazov.Services
                 }
                 else
                 {
-                    errorMessage = "Вы ввели неверный логин или пароль. Пожалуйста проверьте ещё раз введенные данные";
+                    errorMessage = "Неверный логин или пароль.";
                 }
 
                 DbManager.SaveDataSet(dataSet);
@@ -71,9 +76,9 @@ namespace HotelGlazov.Services
         {
             errorMessage = string.Empty;
 
-            var dataSet = DbManager.LoadDataSet();
-            var users = dataSet.Tables["Users"];
-            var row = users.Rows.Find(userId);
+            DataSet dataSet = DbManager.LoadDataSet();
+            DataTable users = dataSet.Tables["Users"];
+            DataRow row = users.Rows.Find(userId);
 
             if (row == null)
             {
@@ -84,6 +89,12 @@ namespace HotelGlazov.Services
             if (!string.Equals(Convert.ToString(row["Password"]), currentPassword, StringComparison.Ordinal))
             {
                 errorMessage = "Текущий пароль введён неверно.";
+                return false;
+            }
+
+            if (string.IsNullOrWhiteSpace(newPassword) || currentPassword == newPassword)
+            {
+                errorMessage = "Новый пароль должен отличаться от текущего и не может быть пустым.";
                 return false;
             }
 

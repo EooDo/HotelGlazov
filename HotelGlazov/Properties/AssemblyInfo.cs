@@ -1,4 +1,4 @@
-using System.Reflection;
+﻿using System.Reflection;
 using System.Runtime.InteropServices;
 
 [assembly: AssemblyTitle("HotelGlazov")]
@@ -10,7 +10,6 @@ using System.Runtime.InteropServices;
 [assembly: AssemblyTrademark("")]
 [assembly: AssemblyCulture("")]
 
-// Setting ComVisible to false makes the types in this assembly not visible to COM components.
 [assembly: ComVisible(false)]
 [assembly: Guid("6fc21992-5044-4bf2-aa37-f61a3a66b434")]
 [assembly: AssemblyVersion("1.0.0.0")]

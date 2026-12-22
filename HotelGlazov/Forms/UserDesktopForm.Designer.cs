@@ -1,4 +1,4 @@
-namespace HotelGlazov.Forms
+﻿namespace HotelGlazov.Forms
 {
     partial class UserDesktopForm
     {
@@ -36,9 +36,7 @@ namespace HotelGlazov.Forms
             this.layoutTop.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.gridRooms)).BeginInit();
             this.SuspendLayout();
-            // 
-            // layoutMain
-            // 
+
             this.layoutMain.ColumnCount = 1;
             this.layoutMain.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
             this.layoutMain.Controls.Add(this.lblUserInfo, 0, 0);
@@ -53,9 +51,7 @@ namespace HotelGlazov.Forms
             this.layoutMain.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
             this.layoutMain.Size = new System.Drawing.Size(884, 511);
             this.layoutMain.TabIndex = 0;
-            // 
-            // lblUserInfo
-            // 
+
             this.lblUserInfo.Dock = System.Windows.Forms.DockStyle.Fill;
             this.lblUserInfo.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.lblUserInfo.Location = new System.Drawing.Point(3, 0);
@@ -65,9 +61,7 @@ namespace HotelGlazov.Forms
             this.lblUserInfo.TabIndex = 0;
             this.lblUserInfo.Text = "Пользователь";
             this.lblUserInfo.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            // 
-            // layoutTop
-            // 
+
             this.layoutTop.ColumnCount = 4;
             this.layoutTop.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 110F));
             this.layoutTop.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 160F));
@@ -84,9 +78,7 @@ namespace HotelGlazov.Forms
             this.layoutTop.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 40F));
             this.layoutTop.Size = new System.Drawing.Size(878, 34);
             this.layoutTop.TabIndex = 1;
-            // 
-            // lblDate
-            // 
+
             this.lblDate.Anchor = System.Windows.Forms.AnchorStyles.Left;
             this.lblDate.AutoSize = true;
             this.lblDate.Location = new System.Drawing.Point(3, 9);
@@ -94,9 +86,7 @@ namespace HotelGlazov.Forms
             this.lblDate.Size = new System.Drawing.Size(95, 16);
             this.lblDate.TabIndex = 0;
             this.lblDate.Text = "Дата отчёта";
-            // 
-            // dtpReportDate
-            // 
+
             this.dtpReportDate.Anchor = System.Windows.Forms.AnchorStyles.Left;
             this.dtpReportDate.Format = System.Windows.Forms.DateTimePickerFormat.Short;
             this.dtpReportDate.Location = new System.Drawing.Point(113, 6);
@@ -104,9 +94,7 @@ namespace HotelGlazov.Forms
             this.dtpReportDate.Size = new System.Drawing.Size(140, 22);
             this.dtpReportDate.TabIndex = 1;
             this.dtpReportDate.ValueChanged += new System.EventHandler(this.dtpReportDate_ValueChanged);
-            // 
-            // lblPercentCaption
-            // 
+
             this.lblPercentCaption.Anchor = System.Windows.Forms.AnchorStyles.Left;
             this.lblPercentCaption.AutoSize = true;
             this.lblPercentCaption.Location = new System.Drawing.Point(273, 9);
@@ -114,9 +102,7 @@ namespace HotelGlazov.Forms
             this.lblPercentCaption.Size = new System.Drawing.Size(211, 16);
             this.lblPercentCaption.TabIndex = 2;
             this.lblPercentCaption.Text = "Процент загрузки номерного фонда";
-            // 
-            // lblPercentValue
-            // 
+
             this.lblPercentValue.Anchor = System.Windows.Forms.AnchorStyles.Left;
             this.lblPercentValue.AutoSize = true;
             this.lblPercentValue.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
@@ -125,9 +111,7 @@ namespace HotelGlazov.Forms
             this.lblPercentValue.Size = new System.Drawing.Size(53, 23);
             this.lblPercentValue.TabIndex = 3;
             this.lblPercentValue.Text = "0.00";
-            // 
-            // gridRooms
-            // 
+
             this.gridRooms.AllowUserToAddRows = false;
             this.gridRooms.AllowUserToDeleteRows = false;
             this.gridRooms.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
@@ -140,9 +124,7 @@ namespace HotelGlazov.Forms
             this.gridRooms.RowTemplate.Height = 24;
             this.gridRooms.Size = new System.Drawing.Size(878, 425);
             this.gridRooms.TabIndex = 2;
-            // 
-            // UserDesktopForm
-            // 
+
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(884, 511);

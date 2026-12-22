@@ -1,4 +1,4 @@
-namespace HotelGlazov.Models
+﻿namespace HotelGlazov.Models
 {
     public class UserInfo
     {

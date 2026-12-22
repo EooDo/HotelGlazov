@@ -1,6 +1,5 @@
-using System;
+﻿using System;
 using System.Data;
-using System.Linq;
 
 namespace HotelGlazov.Services
 {
@@ -8,34 +7,29 @@ namespace HotelGlazov.Services
     {
         public DataTable GetRooms()
         {
-            var dataSet = DbManager.LoadDataSet();
-            var rooms = dataSet.Tables["Rooms"];
-            var roomStates = dataSet.Tables["RoomStates"];
+            DataSet dataSet = DbManager.LoadDataSet();
+            DataTable rooms = dataSet.Tables["Rooms"];
+            DataTable roomStates = dataSet.Tables["RoomStates"];
 
-            var table = new DataTable();
+            DataTable table = new DataTable();
             table.Columns.Add("Этаж", typeof(string));
             table.Columns.Add("Номер", typeof(string));
             table.Columns.Add("Категория", typeof(string));
             table.Columns.Add("Статус", typeof(string));
             table.Columns.Add("ДатаВыезда", typeof(string));
 
-            var query = from room in rooms.Rows.Cast<DataRow>()
-                        join state in roomStates.Rows.Cast<DataRow>()
-                            on Convert.ToInt32(room["Id"]) equals Convert.ToInt32(state["RoomId"]) into stateJoin
-                        from state in stateJoin.DefaultIfEmpty()
-                        orderby Convert.ToString(room["RoomNumber"])
-                        select new
-                        {
-                            FloorName = Convert.ToString(room["FloorName"]),
-                            RoomNumber = Convert.ToString(room["RoomNumber"]),
-                            Category = Convert.ToString(room["Category"]),
-                            Status = state == null ? string.Empty : Convert.ToString(state["StatusName"]),
-                            CheckoutDate = state == null ? string.Empty : Convert.ToString(state["CheckoutDate"])
-                        };
-
-            foreach (var item in query)
+            foreach (DataRow room in rooms.Select("", "RoomNumber"))
             {
-                table.Rows.Add(item.FloorName, item.RoomNumber, item.Category, item.Status, item.CheckoutDate);
+                DataRow state = roomStates.Rows.Find(room["Id"]);
+                string status = "";
+                string checkout = "";
+                if (state != null)
+                {
+                    status = state["StatusName"].ToString();
+                    checkout = state["CheckoutDate"].ToString();
+                }
+
+                table.Rows.Add(room["FloorName"], room["RoomNumber"], room["Category"], status, checkout);
             }
 
             return table;
@@ -43,31 +37,37 @@ namespace HotelGlazov.Services
 
         public decimal CalculateOccupancyPercent(DateTime reportDate)
         {
-            var dataSet = DbManager.LoadDataSet();
-            var rooms = dataSet.Tables["Rooms"];
-            var stays = dataSet.Tables["Stays"];
+            DataSet dataSet = DbManager.LoadDataSet();
+            DataTable rooms = dataSet.Tables["Rooms"];
+            DataTable stays = dataSet.Tables["Stays"];
 
             if (rooms.Rows.Count == 0)
             {
                 return 0m;
             }
 
-            var occupiedCount = stays.Rows.Cast<DataRow>().Count(row =>
+            int occupiedCount = 0;
+            foreach (DataRow room in rooms.Rows)
             {
-                DateTime checkInDate;
-                DateTime checkOutDate;
-                var hasCheckIn = DateTime.TryParse(Convert.ToString(row["CheckInDate"]), out checkInDate);
-                var hasCheckOut = DateTime.TryParse(Convert.ToString(row["CheckOutDate"]), out checkOutDate);
-
-                if (!hasCheckIn)
+                foreach (DataRow stay in stays.Rows)
                 {
-                    return false;
-                }
+                    if ((int)room["Id"] != (int)stay["RoomId"])
+                        continue;
 
-                var startsBeforeOrOnDate = checkInDate.Date <= reportDate.Date;
-                var endsAfterDate = !hasCheckOut || checkOutDate.Date > reportDate.Date;
-                return startsBeforeOrOnDate && endsAfterDate;
-            });
+                    DateTime start;
+                    if (!DateTime.TryParse(stay["CheckInDate"].ToString(), out start) || start.Date > reportDate.Date)
+                        continue;
+
+                    string checkout = stay["CheckOutDate"].ToString();
+                    DateTime end;
+                    if (checkout != "" && (!DateTime.TryParse(checkout, out end) || end.Date <= reportDate.Date))
+                        continue;
+
+                    // Один номер может быть записан на нескольких гостей.
+                    occupiedCount++;
+                    break;
+                }
+            }
 
             return Math.Round(occupiedCount * 100m / rooms.Rows.Count, 2);
         }

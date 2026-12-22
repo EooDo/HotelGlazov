@@ -1,6 +1,5 @@
-using System;
+﻿using System;
 using System.Data;
-using System.Linq;
 using HotelGlazov.Models;
 
 namespace HotelGlazov.Services
@@ -9,9 +8,9 @@ namespace HotelGlazov.Services
     {
         public DataTable GetUsers()
         {
-            var dataSet = DbManager.LoadDataSet();
-            var source = dataSet.Tables["Users"];
-            var table = new DataTable();
+            DataSet dataSet = DbManager.LoadDataSet();
+            DataTable source = dataSet.Tables["Users"];
+            DataTable table = new DataTable();
             table.Columns.Add("Id", typeof(int));
             table.Columns.Add("Login", typeof(string));
             table.Columns.Add("FullName", typeof(string));
@@ -21,7 +20,7 @@ namespace HotelGlazov.Services
             table.Columns.Add("ПоследнийВход", typeof(string));
             table.Columns.Add("ПервыйВход", typeof(bool));
 
-            foreach (var row in source.Rows.Cast<DataRow>().OrderBy(r => Convert.ToString(r["Login"])))
+            foreach (DataRow row in source.Select("", "Login"))
             {
                 table.Rows.Add(
                     row["Id"],
@@ -39,16 +38,22 @@ namespace HotelGlazov.Services
 
         public bool LoginExists(string login, int excludedUserId = 0)
         {
-            var dataSet = DbManager.LoadDataSet();
-            return dataSet.Tables["Users"].Rows.Cast<DataRow>().Any(r =>
-                string.Equals(Convert.ToString(r["Login"]), login, StringComparison.OrdinalIgnoreCase) &&
-                Convert.ToInt32(r["Id"]) != excludedUserId);
+            DataSet dataSet = DbManager.LoadDataSet();
+            foreach (DataRow row in dataSet.Tables["Users"].Rows)
+            {
+                if ((int)row["Id"] == excludedUserId)
+                    continue;
+
+                if (string.Equals(row["Login"].ToString(), login, StringComparison.OrdinalIgnoreCase))
+                    return true;
+            }
+            return false;
         }
 
         public UserEditModel GetUser(int id)
         {
-            var dataSet = DbManager.LoadDataSet();
-            var row = dataSet.Tables["Users"].Rows.Find(id);
+            DataSet dataSet = DbManager.LoadDataSet();
+            DataRow row = dataSet.Tables["Users"].Rows.Find(id);
 
             if (row == null)
             {
@@ -69,14 +74,10 @@ namespace HotelGlazov.Services
 
         public void AddUser(UserEditModel model)
         {
-            var dataSet = DbManager.LoadDataSet();
-            var users = dataSet.Tables["Users"];
-            var nextId = users.Rows.Count == 0
-                ? 1
-                : users.Rows.Cast<DataRow>().Max(r => Convert.ToInt32(r["Id"])) + 1;
-
+            DataSet dataSet = DbManager.LoadDataSet();
+            DataTable users = dataSet.Tables["Users"];
             users.Rows.Add(
-                nextId,
+                null,
                 model.Login,
                 model.Password,
                 model.Role,
@@ -91,8 +92,8 @@ namespace HotelGlazov.Services
 
         public void UpdateUser(UserEditModel model)
         {
-            var dataSet = DbManager.LoadDataSet();
-            var row = dataSet.Tables["Users"].Rows.Find(model.Id);
+            DataSet dataSet = DbManager.LoadDataSet();
+            DataRow row = dataSet.Tables["Users"].Rows.Find(model.Id);
             if (row == null)
             {
                 return;
@@ -101,6 +102,9 @@ namespace HotelGlazov.Services
             row["Login"] = model.Login;
             row["Password"] = model.Password;
             row["Role"] = model.Role;
+            if ((bool)row["IsBlocked"] && !model.IsBlocked)
+                ResetBlock(row);
+
             row["IsBlocked"] = model.IsBlocked;
             row["FirstLogin"] = model.FirstLogin;
             row["FullName"] = model.FullName;
@@ -109,16 +113,26 @@ namespace HotelGlazov.Services
 
         public void UnblockUser(int id)
         {
-            var dataSet = DbManager.LoadDataSet();
-            var row = dataSet.Tables["Users"].Rows.Find(id);
+            DataSet dataSet = DbManager.LoadDataSet();
+            DataRow row = dataSet.Tables["Users"].Rows.Find(id);
             if (row == null)
             {
                 return;
             }
 
+            if ((bool)row["IsBlocked"])
+            {
+                ResetBlock(row);
+                DbManager.SaveDataSet(dataSet);
+            }
+        }
+
+        private static void ResetBlock(DataRow row)
+        {
             row["IsBlocked"] = false;
             row["FailedAttempts"] = 0;
-            DbManager.SaveDataSet(dataSet);
+            // Иначе старая дата входа снова приведёт к блокировке.
+            row["LastLogin"] = "";
         }
     }
 }

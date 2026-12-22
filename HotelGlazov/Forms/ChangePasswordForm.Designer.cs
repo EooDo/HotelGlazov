@@ -1,4 +1,4 @@
-namespace HotelGlazov.Forms
+﻿namespace HotelGlazov.Forms
 {
     partial class ChangePasswordForm
     {
@@ -36,9 +36,7 @@ namespace HotelGlazov.Forms
             this.lblInfo = new System.Windows.Forms.Label();
             this.layoutMain.SuspendLayout();
             this.SuspendLayout();
-            // 
-            // layoutMain
-            // 
+
             this.layoutMain.ColumnCount = 2;
             this.layoutMain.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 38F));
             this.layoutMain.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 62F));
@@ -62,9 +60,7 @@ namespace HotelGlazov.Forms
             this.layoutMain.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 50F));
             this.layoutMain.Size = new System.Drawing.Size(478, 260);
             this.layoutMain.TabIndex = 0;
-            // 
-            // btnSave
-            // 
+
             this.layoutMain.SetColumnSpan(this.btnSave, 2);
             this.btnSave.Dock = System.Windows.Forms.DockStyle.Fill;
             this.btnSave.Location = new System.Drawing.Point(19, 199);
@@ -74,36 +70,28 @@ namespace HotelGlazov.Forms
             this.btnSave.Text = "Изменить пароль";
             this.btnSave.UseVisualStyleBackColor = true;
             this.btnSave.Click += new System.EventHandler(this.btnSave_Click);
-            // 
-            // txtConfirmPassword
-            // 
+
             this.txtConfirmPassword.Dock = System.Windows.Forms.DockStyle.Fill;
             this.txtConfirmPassword.Location = new System.Drawing.Point(188, 159);
             this.txtConfirmPassword.Name = "txtConfirmPassword";
             this.txtConfirmPassword.PasswordChar = '*';
             this.txtConfirmPassword.Size = new System.Drawing.Size(271, 22);
             this.txtConfirmPassword.TabIndex = 6;
-            // 
-            // txtNewPassword
-            // 
+
             this.txtNewPassword.Dock = System.Windows.Forms.DockStyle.Fill;
             this.txtNewPassword.Location = new System.Drawing.Point(188, 119);
             this.txtNewPassword.Name = "txtNewPassword";
             this.txtNewPassword.PasswordChar = '*';
             this.txtNewPassword.Size = new System.Drawing.Size(271, 22);
             this.txtNewPassword.TabIndex = 4;
-            // 
-            // txtCurrentPassword
-            // 
+
             this.txtCurrentPassword.Dock = System.Windows.Forms.DockStyle.Fill;
             this.txtCurrentPassword.Location = new System.Drawing.Point(188, 79);
             this.txtCurrentPassword.Name = "txtCurrentPassword";
             this.txtCurrentPassword.PasswordChar = '*';
             this.txtCurrentPassword.Size = new System.Drawing.Size(271, 22);
             this.txtCurrentPassword.TabIndex = 2;
-            // 
-            // lblConfirm
-            // 
+
             this.lblConfirm.Anchor = System.Windows.Forms.AnchorStyles.Left;
             this.lblConfirm.AutoSize = true;
             this.lblConfirm.Location = new System.Drawing.Point(19, 168);
@@ -111,9 +99,7 @@ namespace HotelGlazov.Forms
             this.lblConfirm.Size = new System.Drawing.Size(113, 16);
             this.lblConfirm.TabIndex = 5;
             this.lblConfirm.Text = "Подтверждение";
-            // 
-            // lblNew
-            // 
+
             this.lblNew.Anchor = System.Windows.Forms.AnchorStyles.Left;
             this.lblNew.AutoSize = true;
             this.lblNew.Location = new System.Drawing.Point(19, 128);
@@ -121,9 +107,7 @@ namespace HotelGlazov.Forms
             this.lblNew.Size = new System.Drawing.Size(100, 16);
             this.lblNew.TabIndex = 3;
             this.lblNew.Text = "Новый пароль";
-            // 
-            // lblCurrent
-            // 
+
             this.lblCurrent.Anchor = System.Windows.Forms.AnchorStyles.Left;
             this.lblCurrent.AutoSize = true;
             this.lblCurrent.Location = new System.Drawing.Point(19, 88);
@@ -131,9 +115,7 @@ namespace HotelGlazov.Forms
             this.lblCurrent.Size = new System.Drawing.Size(114, 16);
             this.lblCurrent.TabIndex = 1;
             this.lblCurrent.Text = "Текущий пароль";
-            // 
-            // lblInfo
-            // 
+
             this.lblInfo.AutoSize = true;
             this.layoutMain.SetColumnSpan(this.lblInfo, 2);
             this.lblInfo.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -142,9 +124,7 @@ namespace HotelGlazov.Forms
             this.lblInfo.Size = new System.Drawing.Size(440, 60);
             this.lblInfo.TabIndex = 0;
             this.lblInfo.Text = "Информация";
-            // 
-            // ChangePasswordForm
-            // 
+
             this.AcceptButton = this.btnSave;
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;

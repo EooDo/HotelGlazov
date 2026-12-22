@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Windows.Forms;
 using HotelGlazov.Models;
 using HotelGlazov.Services;
@@ -76,7 +76,7 @@ namespace HotelGlazov.Forms
                 return;
             }
 
-            if (_userService.LoginExists(txtLogin.Text.Trim(), _isEditMode ? _userId : 0))
+            if (_userService.LoginExists(txtLogin.Text.Trim(), _userId))
             {
                 MessageBox.Show(
                     "Пользователь с указанным логином уже существует.",
@@ -107,7 +107,7 @@ namespace HotelGlazov.Forms
             }
 
             MessageBox.Show(
-                _isEditMode ? "Пользователь успешно изменён." : "Пользователь успешно добавлен.",
+                "Данные пользователя сохранены.",
                 "Успех",
                 MessageBoxButtons.OK,
                 MessageBoxIcon.Information);

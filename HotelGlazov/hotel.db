@@ -7,7 +7,7 @@
     <Role>Администратор</Role>
     <IsBlocked>false</IsBlocked>
     <FailedAttempts>0</FailedAttempts>
-    <LastLogin>2025-02-25 09:00:00</LastLogin>
+    <LastLogin/>
     <FirstLogin>false</FirstLogin>
     <FullName>Системный администратор</FullName>
   </Users>
@@ -18,7 +18,7 @@
     <Role>Пользователь</Role>
     <IsBlocked>false</IsBlocked>
     <FailedAttempts>0</FailedAttempts>
-    <LastLogin>2025-02-28 10:30:00</LastLogin>
+    <LastLogin/>
     <FirstLogin>false</FirstLogin>
     <FullName>Менеджер гостиницы</FullName>
   </Users>

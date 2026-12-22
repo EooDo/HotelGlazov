@@ -1,16 +1,7 @@
--- Процент загрузки номерного фонда на выбранную дату
--- Количество проданных ночей / общее количество номеров * 100
-
-SELECT ROUND(
-    (
-        SELECT COUNT(*)
-        FROM Stays
-        WHERE date(CheckInDate) <= date('2025-03-01')
-          AND (CheckOutDate IS NULL OR date(CheckOutDate) > date('2025-03-01'))
-    ) * 100.0 /
-    (
-        SELECT COUNT(*)
-        FROM Rooms
-    ),
-    2
-) AS OccupancyPercent;
+-- Загрузка на 1 марта. В день выезда номер уже свободен.
+SELECT ROUND(100.0 * COUNT(DISTINCT s.RoomId) / (SELECT COUNT(*) FROM Rooms), 2)
+       AS OccupancyPercent
+FROM Stays s
+JOIN Rooms r ON r.Id = s.RoomId
+WHERE date(s.CheckInDate) <= '2025-03-01'
+  AND (s.CheckOutDate IS NULL OR s.CheckOutDate = '' OR date(s.CheckOutDate) > '2025-03-01');
